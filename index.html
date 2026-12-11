@@ -28,6 +28,15 @@
 .join-btn:hover{
     background:#990000;
 }
+
+.join-btn.closed-btn{
+    background:#8a8a8a;
+    cursor:default;
+}
+
+.join-btn.closed-btn:hover{
+    background:#8a8a8a;
+}
 :root{
     --white:#ffffff;
     --black:#000000;
@@ -1514,6 +1523,28 @@ button:"http://tpmr.com/r/98996"
 
 
 {
+name:"Stake",
+rank:"Medium Ranking",
+country:"USA",
+closed:true,
+
+states:["Alabama","Alaska","Colorado","Florida","Georgia","Hawaii","Iowa",
+"Kansas","Massachusetts","Minnesota","Missouri","Nebraska","New Hampshire","New Mexico",
+"North Carolina","North Dakota","Ohio","Oregon","South Carolina","South Dakota","Texas","Virginia","Wisconsin","Wyoming"],
+
+image:"https://img1.wsimg.com/isteam/ip/6941cbb5-6e8b-470b-9cbf-75b2b9f4b7dc/AMOE-APPROVED.png",
+description:"5 SC AMOE • Age 21+",
+
+features:[
+"5 SC AMOE",
+"21+ Platform",
+"USA Eligible",
+"Texas is excluded from all new applicants after November 5, 2026",
+],
+
+},
+
+{
 name:"Wow Vegas",
 rank:"Low Ranking",
 country:"USA",
@@ -1845,13 +1876,15 @@ function findCasinos(){
 
                 </ul>
 
-                <a href="${casino.button || '#'}"
+                ${casino.closed
+                    ? `<span class="join-btn closed-btn">Registration Closed</span>`
+                    : `<a href="${casino.button || '#'}"
                 target="_blank"
                 class="join-btn">
 
                 JOIN NOW
 
-                </a>
+                </a>`}
 
             </div>
 
